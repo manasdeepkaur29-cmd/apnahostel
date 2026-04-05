@@ -1,25 +1,22 @@
 import { useState, useMemo } from "react";
+import { useNavigate } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import HostelCard from "@/components/HostelCard";
 import FilterBar from "@/components/FilterBar";
-import HostelDetailDialog from "@/components/HostelDetailDialog";
-import PaymentDialog from "@/components/PaymentDialog";
 import HowItWorks from "@/components/HowItWorks";
 import Footer from "@/components/Footer";
 import { hostels, type Hostel } from "@/data/hostels";
 
 const LOCATIONS = [...new Set(hostels.map((h) => h.location))];
 
-const Index = () => {
+const Listings = () => {
+  const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedLocation, setSelectedLocation] = useState("All");
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 10000]);
   const [minRating, setMinRating] = useState(0);
   const [selectedType, setSelectedType] = useState("All");
-
-  const [detailHostel, setDetailHostel] = useState<Hostel | null>(null);
-  const [bookingHostel, setBookingHostel] = useState<Hostel | null>(null);
 
   const hasActiveFilters =
     selectedLocation !== "All" ||
@@ -51,9 +48,8 @@ const Index = () => {
     });
   }, [searchQuery, selectedLocation, priceRange, minRating, selectedType]);
 
-  const handleBookFromDetail = (hostel: Hostel) => {
-    setDetailHostel(null);
-    setBookingHostel(hostel);
+  const handleViewDetails = (hostel: Hostel) => {
+    navigate(`/hostel/${hostel.id}`);
   };
 
   return (
@@ -87,7 +83,7 @@ const Index = () => {
           {filtered.length > 0 ? (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {filtered.map((h) => (
-                <HostelCard key={h.id} hostel={h} onViewDetails={setDetailHostel} />
+                <HostelCard key={h.id} hostel={h} onViewDetails={handleViewDetails} />
               ))}
             </div>
           ) : (
@@ -100,21 +96,8 @@ const Index = () => {
 
       <HowItWorks />
       <Footer />
-
-      <HostelDetailDialog
-        hostel={detailHostel}
-        open={!!detailHostel}
-        onClose={() => setDetailHostel(null)}
-        onBookNow={handleBookFromDetail}
-      />
-
-      <PaymentDialog
-        hostel={bookingHostel}
-        open={!!bookingHostel}
-        onClose={() => setBookingHostel(null)}
-      />
     </div>
   );
 };
 
-export default Index;
+export default Listings;
