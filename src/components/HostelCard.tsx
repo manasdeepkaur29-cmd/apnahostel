@@ -5,7 +5,7 @@ import type { Hostel } from "@/data/hostels";
 
 interface HostelCardProps {
   hostel: Hostel;
-  onBookNow: (hostel: Hostel) => void;
+  onViewDetails: (hostel: Hostel) => void;
 }
 
 const facilityIcon = (f: string) => {
@@ -15,7 +15,7 @@ const facilityIcon = (f: string) => {
   return null;
 };
 
-const HostelCard = ({ hostel, onBookNow }: HostelCardProps) => {
+const HostelCard = ({ hostel, onViewDetails }: HostelCardProps) => {
   return (
     <div className="group bg-card rounded-lg overflow-hidden shadow-card hover:shadow-card-hover transition-shadow duration-300">
       <div className="relative h-48 overflow-hidden">
@@ -69,7 +69,7 @@ const HostelCard = ({ hostel, onBookNow }: HostelCardProps) => {
             <span className="font-display text-2xl font-bold text-primary">₹{hostel.pricePerDay}</span>
             <span className="text-xs text-muted-foreground"> / day</span>
           </div>
-          <Button size="sm" onClick={() => onBookNow(hostel)}>Book Now</Button>
+          <Button size="sm" onClick={() => onViewDetails(hostel)}>View Details</Button>
         </div>
       </div>
     </div>
