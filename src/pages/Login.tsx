@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Home, MapPin } from "lucide-react";
+import { Chrome as Home, MapPin } from "lucide-react";
 
 const Login = () => {
   const navigate = useNavigate();

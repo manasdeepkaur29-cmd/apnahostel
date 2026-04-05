@@ -4,25 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import {
-  MapPin,
-  Star,
-  Utensils,
-  Wifi,
-  Wind,
-  Shield,
-  User,
-  Dumbbell,
-  Car,
-  Zap,
-  Tv,
-  CookingPot,
-  Lock,
-  Droplets,
-  SprayCan,
-  CheckCircle2,
-  ArrowLeft,
-} from "lucide-react";
+import { MapPin, Star, Utensils, Wifi, Wind, Shield, User, Dumbbell, Car, Zap, Tv, CookingPot, Lock, Droplets, SprayCan, CircleCheck as CheckCircle2, ArrowLeft } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ReviewSection from "@/components/ReviewSection";
