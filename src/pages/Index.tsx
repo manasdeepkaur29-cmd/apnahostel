@@ -1,16 +1,64 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useState, useMemo } from "react";
+import Navbar from "@/components/Navbar";
+import HeroSection from "@/components/HeroSection";
+import HostelCard from "@/components/HostelCard";
+import PaymentDialog from "@/components/PaymentDialog";
+import HowItWorks from "@/components/HowItWorks";
+import Footer from "@/components/Footer";
+import { hostels, type Hostel } from "@/data/hostels";
 
-// IMPORTANT: Fully REPLACE this with your own code
-const PlaceholderIndex = () => {
-  // PLACEHOLDER: Replace this entire return statement with the user's app.
-  // The inline background color is intentionally not part of the design system.
+const Index = () => {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedHostel, setSelectedHostel] = useState<Hostel | null>(null);
+
+  const filtered = useMemo(() => {
+    const q = searchQuery.toLowerCase();
+    if (!q) return hostels;
+    return hostels.filter(
+      (h) =>
+        h.name.toLowerCase().includes(q) ||
+        h.location.toLowerCase().includes(q) ||
+        h.area.toLowerCase().includes(q) ||
+        h.type.toLowerCase().includes(q)
+    );
+  }, [searchQuery]);
+
   return (
-    <div className="flex min-h-screen items-center justify-center" style={{ backgroundColor: '#fcfbf8' }}>
-      <img data-lovable-blank-page-placeholder="REMOVE_THIS" src="/placeholder.svg" alt="Your app will live here!" />
+    <div className="min-h-screen flex flex-col">
+      <Navbar />
+      <HeroSection searchQuery={searchQuery} onSearchChange={setSearchQuery} />
+
+      <section id="listings" className="py-16">
+        <div className="container">
+          <h2 className="font-display text-3xl font-bold text-foreground mb-2">
+            PGs & Hostels in Noida
+          </h2>
+          <p className="text-muted-foreground mb-8">
+            {filtered.length} {filtered.length === 1 ? "option" : "options"} available for daily stay
+          </p>
+
+          {filtered.length > 0 ? (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filtered.map((h) => (
+                <HostelCard key={h.id} hostel={h} onBookNow={setSelectedHostel} />
+              ))}
+            </div>
+          ) : (
+            <p className="text-center text-muted-foreground py-12">No listings match your search. Try a different keyword.</p>
+          )}
+        </div>
+      </section>
+
+      <HowItWorks />
+      <Footer />
+
+      <PaymentDialog
+        hostel={selectedHostel}
+        open={!!selectedHostel}
+        onClose={() => setSelectedHostel(null)}
+      />
     </div>
   );
 };
-
-const Index = PlaceholderIndex;
 
 export default Index;
